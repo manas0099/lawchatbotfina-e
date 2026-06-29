@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAKIL - Legal Intelligence at Your Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a2342;
+            --gold: #d4af37;
+            --light-gold: #f5e6c8;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+        }
+        
+        .bg-navy {
+            background-color: var(--navy);
+        }
+        
+        .text-gold {
+            color: var(--gold);
+        }
+        
+        .bg-gold {
+            background-color: var(--gold);
+        }
+        
+        .border-gold {
+            border-color: var(--gold);
+        }
+        
+        .chat-bubble-user {
+            background-color: #f0f4f8;
+            border-radius: 18px 18px 0 18px;
+        }
+        
+        .chat-bubble-ai {
+            background-color: var(--light-gold);
+            border-radius: 18px 18px 18px 0;
+        }
+        
+        .legal-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(212, 175, 55, 0.1);
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .faq-question {
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            color: var(--gold);
+        }
+        
+        .chat-window {
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chat-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-image {
+                height: 300px;
+                object-fit: cover;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header -->
+    <header class="bg-navy text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="text-2xl font-bold mr-2">
+                    <span class="text-gold">V</span>AKIL
+                </div>
+                <div class="text-xs italic text-gray-300">Legal Intelligence at Your Service</div>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-white hover:text-gold transition">Home</a>
+                <a href="#" class="text-white hover:text-gold transition">About</a>
+                <a href="#" class="text-white hover:text-gold transition">Services</a>
+                <a href="#" class="text-white hover:text-gold transition">Legal Resources</a>
+                <a href="#" class="text-white hover:text-gold transition">Contact</a>
+            </nav>
+            
+            <button class="bg-gold text-navy px-4 py-2 rounded-md font-medium hover:bg-yellow-600 transition hidden md:block">
+                Ask a Legal Question
+            </button>
+            
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden bg-navy px-4 py-2 md:hidden">
+            <div class="flex flex-col space-y-3">
+                <a href="#" class="text-white hover:text-gold transition">Home</a>
+                <a href="#" class="text-white hover:text-gold transition">About</a>
+                <a href="#" class="text-white hover:text-gold transition">Services</a>
+                <a href="#" class="text-white hover:text-gold transition">Legal Resources</a>
+                <a href="#" class="text-white hover:text-gold transition">Contact</a>
+                <button class="bg-gold text-navy px-4 py-2 rounded-md font-medium hover:bg-yellow-600 transition w-full">
+                    Ask a Legal Question
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-navy text-white overflow-hidden">
+        <div class="container mx-auto px-4 py-16 md:py-24 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Your Legal Assistant <span class="text-gold">Powered by AI</span></h1>
+                <p class="text-xl mb-8 text-gray-300">Get instant information on Indian Penal Code sections and legal advice from our AI-powered platform.</p>
+                
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="bg-gold text-navy px-6 py-3 rounded-md font-medium hover:bg-yellow-600 transition">
+                        Start Chat Now
+                    </button>
+                    <button class="border border-gold text-gold px-6 py-3 rounded-md font-medium hover:bg-gold hover:text-navy transition">
+                        Learn More
+                    </button>
+                </div>
+                
+                <div class="mt-8 flex items-center">
+                    <div class="flex -space-x-2">
+                        <img src="https://randomuser.me/api/portraits/women/12.jpg" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-300">Trusted by <span class="font-bold">5000+</span> users</p>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-white ml-2">4.8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 relative">
+                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                     alt="Professional lawyer with AI elements" 
+                     class="w-full h-auto rounded-lg shadow-xl hero-image">
+                
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg hidden md:block">
+                    <div class="flex items-center">
+                        <div class="bg-gold p-3 rounded-full">
+                            <i class="fas fa-gavel text-white text-xl"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-bold text-navy">AI Legal Assistant</p>
+                            <p class="text-xs text-gray-600">Ready to help 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">How VAKIL Can Assist You</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Our AI-powered platform provides comprehensive legal support for all your needs.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="legal-icon mx-auto">
+                        <i class="fas fa-search text-gold text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">IPC Section Search</h3>
+                    <p class="text-gray-600 text-center">Find any section of Indian Penal Code instantly with detailed explanations and relevant case laws.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="legal-icon mx-auto">
+                        <i class="fas fa-book text-gold text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">Legal Explanations</h3>
+                    <p class="text-gray-600 text-center">Complex legal terms explained in simple language that anyone can understand.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="legal-icon mx-auto">
+                        <i class="fas fa-balance-scale text-gold text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">Case References</h3>
+                    <p class="text-gray-600 text-center">Get references to landmark judgments and recent case laws relevant to your query.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="legal-icon mx-auto">
+                        <i class="fas fa-user-tie text-gold text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-3">Lawyer Referrals</h3>
+                    <p class="text-gray-600 text-center">Connect with specialized attorneys in your area when you need professional legal representation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">How VAKIL Works</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Get accurate legal information in just a few simple steps.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="relative">
+                    <div class="bg-gold text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4">1</div>
+                    <h3 class="text-xl font-bold text-center mb-3">Ask Your Question</h3>
+                    <p class="text-gray-600 text-center">Type your legal question in plain language - no need for legal jargon.</p>
+                    <div class="absolute top-0 right-0 h-full w-px bg-gray-200 hidden md:block"></div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="relative">
+                    <div class="bg-gold text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4">2</div>
+                    <h3 class="text-xl font-bold text-center mb-3">AI Processes</h3>
+                    <p class="text-gray-600 text-center">Our AI analyzes your query and retrieves the most relevant legal information.</p>
+                    <div class="absolute top-0 right-0 h-full w-px bg-gray-200 hidden md:block"></div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="relative">
+                    <div class="bg-gold text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4">3</div>
+                    <h3 class="text-xl font-bold text-center mb-3">Get Clear Answers</h3>
+                    <p class="text-gray-600 text-center">Receive clear, accurate answers with references to laws and precedents.</p>
+                    <div class="absolute top-0 right-0 h-full w-px bg-gray-200 hidden md:block"></div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div>
+                    <div class="bg-gold text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4">4</div>
+                    <h3 class="text-xl font-bold text-center mb-3">Connect if Needed</h3>
+                    <p class="text-gray-600 text-center">Option to connect with real lawyers for complex matters or representation.</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <button class="bg-navy text-white px-8 py-3 rounded-md font-medium hover:bg-blue-900 transition">
+                    Try It Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">What Our Users Say</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Hear from people who have benefited from VAKIL's legal assistance.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md testimonial-card">
+                    <div class="flex mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full" alt="User">
+                        <div class="ml-4">
+                            <h4 class="font-bold">Priya Sharma</h4>
+                            <p class="text-sm text-gray-600">Business Owner, Mumbai</p>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"VAKIL helped me understand the legal requirements for my startup. The AI explained complex contract terms in simple language, saving me hours of research and expensive lawyer consultations."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md testimonial-card">
+                    <div class="flex mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-12 h-12 rounded-full" alt="User">
+                        <div class="ml-4">
+                            <h4 class="font-bold">Rahul Mehta</h4>
+                            <p class="text-sm text-gray-600">IT Professional, Bangalore</p>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"When I had a landlord dispute, VAKIL provided me with the exact IPC sections I needed to reference. The case law examples were particularly helpful in negotiating a resolution."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md testimonial-card">
+                    <div class="flex mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-12 h-12 rounded-full" alt="User">
+                        <div class="ml-4">
+                            <h4 class="font-bold">Ananya Patel</h4>
+                            <p class="text-sm text-gray-600">Student, Delhi</p>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"As a law student, VAKIL has been invaluable for quick references and explanations. The AI's ability to break down complex legal concepts has helped me tremendously in my studies."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legal Resources Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Legal Resources</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Access our free legal guides and resources to educate yourself on common legal matters.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Downloadable Guides -->
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-file-pdf text-gold mr-3"></i> Downloadable Guides
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-file-alt text-gray-400 mr-3"></i>
+                            <a href="#" class="text-blue-600 hover:underline">Guide to Tenant Rights in India</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-file-alt text-gray-400 mr-3"></i>
+                            <a href="#" class="text-blue-600 hover:underline">Consumer Protection Laws Explained</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-file-alt text-gray-400 mr-3"></i>
+                            <a href="#" class="text-blue-600 hover:underline">Startup Legal Requirements Checklist</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-file-alt text-gray-400 mr-3"></i>
+                            <a href="#" class="text-blue-600 hover:underline">Understanding the Indian Penal Code</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- FAQ Section -->
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-question-circle text-gold mr-3"></i> Frequently Asked Questions
+                    </h3>
+                    <div class="space-y-4">
+                        <!-- FAQ Item 1 -->
+                        <div class="faq-item pb-4">
+                            <div class="faq-question font-medium cursor-pointer flex justify-between items-center">
+                                <span>Is VAKIL's legal advice binding in court?</span>
+                                <i class="fas fa-chevron-down text-sm text-gray-500"></i>
+                            </div>
+                            <div class="faq-answer mt-2 text-gray-600 hidden">
+                                VAKIL provides general legal information and should not be considered as formal legal advice. For matters requiring legal representation, we recommend consulting with a qualified attorney.
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 2 -->
+                        <div class="faq-item pb-4">
+                            <div class="faq-question font-medium cursor-pointer flex justify-between items-center">
+                                <span>How accurate is the AI's legal information?</span>
+                                <i class="fas fa-chevron-down text-sm text-gray-500"></i>
+                            </div>
+                            <div class="faq-answer mt-2 text-gray-600 hidden">
+                                Our AI is trained on comprehensive legal databases and regularly updated with the latest laws and judgments. However, legal interpretation can vary, and we always recommend cross-verifying critical information.
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 3 -->
+                        <div class="faq-item pb-4">
+                            <div class="faq-question font-medium cursor-pointer flex justify-between items-center">
+                                <span>What's the cost to use VAKIL?</span>
+                                <i class="fas fa-chevron-down text-sm text-gray-500"></i>
+                            </div>
+                            <div class="faq-answer mt-2 text-gray-600 hidden">
+                                Basic legal information and IPC section searches are completely free. Premium features like document review and lawyer consultations have nominal fees.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <h3 class="text-xl font-bold mb-4">Official Legal Resources</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#" class="text-blue-600 hover:underline">India Code</a>
+                    <a href="#" class="text-blue-600 hover:underline">Supreme Court of India</a>
+                    <a href="#" class="text-blue-600 hover:underline">Ministry of Law and Justice</a>
+                    <a href="#" class="text-blue-600 hover:underline">Bar Council of India</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Interface (Initially Hidden) -->
+    <div id="chat-container" class="fixed bottom-0 right-0 w-full md:w-96 h-0 overflow-hidden transition-all duration-300 ease-in-out z-50">
+        <div class="chat-window bg-white rounded-t-lg shadow-xl h-full flex flex-col">
+            <!-- Chat Header -->
+            <div class="bg-navy text-white p-4 rounded-t-lg flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center mr-2">
+                        <i class="fas fa-gavel text-white"></i>
+                    </div>
+                    <h3 class="font-bold">VAKIL Legal Assistant</h3>
+                </div>
+                <div class="flex space-x-2">
+                    <button id="minimize-chat" class="text-white hover:text-gold">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button id="close-chat" class="text-white hover:text-gold">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chat Messages -->
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4">
+                <!-- Welcome Message -->
+                <div class="chat-bubble-ai p-4 max-w-xs md:max-w-md">
+                    <p>Hello! I'm your VAKIL legal assistant. How can I help you today?</p>
+                </div>
+                
+                <!-- Suggestion Chips -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button class="suggestion-chip bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">
+                        Explain IPC Section 420
+                    </button>
+                    <button class="suggestion-chip bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">
+                        Tenant rights in India
+                    </button>
+                    <button class="suggestion-chip bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">
+                        How to file a consumer complaint?
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chat Input -->
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex">
+                    <input type="text" id="chat-input" placeholder="Type your legal question..." 
+                           class="flex-1 border border-gray-300 rounded-l-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent">
+                    <button id="send-message" class="bg-gold text-navy px-4 py-2 rounded-r-lg font-medium hover:bg-yellow-600 transition">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-500 mt-2">VAKIL provides legal information, not formal advice. <a href="#" class="text-blue-600">Learn more</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Toggle Button -->
+    <button id="chat-toggle-button" class="chat-toggle bg-gold text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg hover:bg-yellow-600 transition">
+        <i class="fas fa-comments text-2xl"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <span class="text-gold">V</span>AKIL
+                    </h3>
+                    <p class="text-gray-300 mb-4">Legal Intelligence at Your Service. Providing accessible legal information through AI technology.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-gold transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-gold transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-gold transition"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-gold transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-gold transition">Home</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-gold transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-gold transition">Services</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-gold transition">Legal Resources</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-gold transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-gold mr-3"></i>
+                            <span class="text-gray-300">123 Legal Street, Mumbai, India</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-gold mr-3"></i>
+                            <span class="text-gray-300">+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-gold mr-3"></i>
+                            <span class="text-gray-300">support@vakil.ai</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Legal -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-gold transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-gold transition">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-gold transition">Cookie Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-gold transition">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2025 VAKIL Legal AI Assistant. All rights reserved.</p>
+                <p class="text-xs mt-2">Disclaimer: VAKIL provides legal information, not legal advice. We are not a law firm or a substitute for an attorney.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Chat Toggle Functionality
+        const chatToggle = document.getElementById('chat-toggle-button');
+        const chatContainer = document.getElementById('chat-container');
+        const minimizeChat = document.getElementById('minimize-chat');
+        const closeChat = document.getElementById('close-chat');
+        
+        let chatOpen = false;
+        
+        chatToggle.addEventListener('click', function() {
+            if (chatOpen) {
+                chatContainer.classList.remove('h-96');
+                chatContainer.classList.add('h-0');
+            } else {
+                chatContainer.classList.remove('h-0');
+                chatContainer.classList.add('h-96');
+            }
+            chatOpen = !chatOpen;
+        });
+        
+        minimizeChat.addEventListener('click', function() {
+            chatContainer.classList.remove('h-96');
+            chatContainer.classList.add('h-0');
+            chatOpen = false;
+        });
+        
+        closeChat.addEventListener('click', function() {
+            chatContainer.classList.remove('h-96');
+            chatContainer.classList.add('h-0');
+            chatOpen = false;
+        });
+
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                answer.classList.toggle('hidden');
+                
+                if (answer.classList.contains('hidden')) {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+        });
+
+        // Chat Functionality
+        const chatInput = document.getElementById('chat-input');
+        const sendButton = document.getElementById('send-message');
+        const chatMessages = document.getElementById('chat-messages');
+        const suggestionChips = document.querySelectorAll('.suggestion-chip');
+        
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                // Add user message
+                const userMessageDiv = document.createElement('div');
+                userMessageDiv.className = 'chat-bubble-user p-4 max-w-xs md:max-w-md ml-auto';
+                userMessageDiv.innerHTML = `<p>${message}</p>`;
+                chatMessages.appendChild(userMessageDiv);
+                
+                // Clear input
+                chatInput.value = '';
+                
+                // Add typing indicator
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'chat-bubble-ai p-4 max-w-xs md:max-w-md';
+                typingDiv.innerHTML = '<div class="flex space-x-2"><div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div><div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div><div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></div></div>';
+                chatMessages.appendChild(typingDiv);
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // Simulate AI response after delay
+                setTimeout(() => {
+                    // Remove typing indicator
+                    chatMessages.removeChild(typingDiv);
+                    
+                    // Add AI response
+                    const aiMessageDiv = document.createElement('div');
+                    aiMessageDiv.className = 'chat-bubble-ai p-4 max-w-xs md:max-w-md';
+                    
+                    // Simple response logic (in a real app, this would call your API)
+                    if (message.toLowerCase().includes('ipc') || message.toLowerCase().includes('section')) {
+                        aiMessageDiv.innerHTML = `
+                            <p>I can help you with Indian Penal Code sections. For example:</p>
+                            <p class="mt-2 font-medium">IPC Section 420:</p>
+                            <p class="text-sm">Cheating and dishonestly inducing delivery of property. Punishable with imprisonment up to 7 years and fine.</p>
+                            <p class="mt-2 text-sm text-gray-600">Would you like more details about this section or a different one?</p>
+                        `;
+                    } else {
+                        aiMessageDiv.innerHTML = `
+                            <p>I understand you're asking about "${message}". While I can provide general information, for specific legal advice I recommend consulting with an attorney.</p>
+                            <p class="mt-2">Would you like me to:</p>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>Explain relevant laws</li>
+                                <li>Provide case references</li>
+                                <li>Connect you with a lawyer</li>
+                            </ul>
+                        `;
+                    }
+                    
+                    chatMessages.appendChild(aiMessageDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1500);
+            }
+        }
+        
+        // Send message on button click
+        sendButton.addEventListener('click', sendMessage);
+        
+        // Send message on Enter key
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Suggestion chips
+        suggestionChips.forEach(chip => {
+            chip.addEventListener('click', function() {
+                chatInput.value = this.textContent;
+                chatInput.focus();
+            });
+        });
+    </script>
+</body>
+</html>

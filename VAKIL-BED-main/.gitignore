@@ -1,0 +1,8 @@
+/.env
+/steps.txt
+/venv
+__pycache__/
+*.pyc
+.vercel/
+*.log
+*.tmp
