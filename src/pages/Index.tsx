@@ -104,6 +104,12 @@ const Index = () => {
             </div>
             <div className="flex items-center gap-3">
               <Link 
+                to="/docs" 
+                className="flex items-center gap-2 bg-white/10 hover:bg-white/20 transition-colors backdrop-blur-sm px-4 py-2 rounded-lg text-sm shadow-sm"
+              >
+                Docs
+              </Link>
+              <Link 
                 to="/legal-assistant" 
                 className="flex items-center gap-2 bg-white/20 hover:bg-white/30 transition-colors backdrop-blur-sm px-4 py-2 rounded-lg text-sm shadow-sm"
               >
