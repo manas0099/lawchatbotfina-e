@@ -1,9 +1,0 @@
-  venv\Scripts\activate
-   pip install -r requirements.txt
-      
-         uvicorn api.app:app --reload
-now:
-remove session management
-
-future:
-give me a technical overview, what is this thing doing? how does the end to end process from a req to response looks like? 
